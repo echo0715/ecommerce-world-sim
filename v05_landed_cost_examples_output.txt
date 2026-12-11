@@ -1,0 +1,95 @@
+=== Rates used ===
+express $12.025/kg (1.3 x FAX $9.25); air $10.25/kg + $150, min 45 kg; LCL $630/CBM + $300
+
+=== Per-shipment fixed costs (customs side), by entry type ===
+  express  value $   500  informal  customs-side $  32.77  (MPF 2.77, broker 30.00)
+  express  value $ 2,500  informal  customs-side $  32.77  (MPF 2.77, broker 30.00)
+  express  value $ 3,000  formal    customs-side $ 243.75  (MPF 34.58, broker 130.00, handling 25.00, bond 54.17)
+  express  value $10,000  formal    customs-side $ 245.10  (MPF 34.64, broker 130.00, handling 25.00, bond 55.46)
+  express  value $20,000  formal    customs-side $ 322.62  (MPF 69.28, broker 130.00, handling 25.00, bond 98.34)
+  air      value $   500  informal  customs-side $ 132.77  (MPF 2.77, broker 130.00)
+  air      value $ 2,500  informal  customs-side $ 132.77  (MPF 2.77, broker 130.00)
+  air      value $ 3,000  formal    customs-side $ 243.75  (MPF 34.58, broker 130.00, handling 25.00, bond 54.17)
+  air      value $10,000  formal    customs-side $ 245.10  (MPF 34.64, broker 130.00, handling 25.00, bond 55.46)
+  air      value $20,000  formal    customs-side $ 322.62  (MPF 69.28, broker 130.00, handling 25.00, bond 98.34)
+  lcl      value $   500  informal  customs-side $ 282.56  (MPF 2.77, broker 150.00, handling 25.00, bond 54.17, ISF 50.00, HMF 0.62)
+  lcl      value $ 2,500  informal  customs-side $ 293.93  (MPF 2.77, broker 150.00, handling 25.00, bond 63.04, ISF 50.00, HMF 3.12)
+  lcl      value $ 3,000  formal    customs-side $ 329.14  (MPF 34.58, broker 150.00, handling 25.00, bond 65.81, ISF 50.00, HMF 3.75)
+  lcl      value $10,000  formal    customs-side $ 376.77  (MPF 34.64, broker 150.00, handling 25.00, bond 104.63, ISF 50.00, HMF 12.50)
+  lcl      value $20,000  formal    customs-side $ 466.79  (MPF 69.28, broker 150.00, handling 25.00, bond 147.51, ISF 50.00, HMF 25.00)
+  LCL origin + CFS-to-warehouse: $300; air per-shipment fee $150
+
+=== Express / air crossover (dense goods, chargeable = actual) ===
+  informal: express cheaper than air below 140.8 kg
+  formal (same customs both): express cheaper than air below 84.5 kg
+
+E1 phone case, first order: 500 units x $1.00 FOB, tariff 12.8%, 25 kg, 0.13 CBM, HTS codes 1 
+  goods+duty = $564.00
+  express  total $    909.42  per unit $1.82  freight $312.65  customs $32.77 (informal: MPF 2.77, broker 30.00)
+  air      total $  1,308.02  per unit $2.62  freight $611.25  customs $132.77 (informal: MPF 2.77, broker 130.00)
+  lcl      total $  1,776.57  per unit $3.55  freight $930.00  customs $282.56 (informal: MPF 2.77, broker 150.00, handling 25.00, bond 54.17, ISF 50.00, HMF 0.62)
+  cheapest: express
+
+T1 plush, first order: 500 units x $3.00 FOB, tariff 0.0%, 100 kg, 1.90 CBM, HTS codes 1 
+  goods+duty = $1,500.00
+  express  not offered (chargeable > 300 kg)
+  air      total $  5,035.10  per unit $10.07  freight $3,402.33  customs $132.77 (informal: MPF 2.77, broker 130.00)
+  lcl      total $  3,283.19  per unit $6.57  freight $1,497.00  customs $286.19 (informal: MPF 2.77, broker 150.00, handling 25.00, bond 56.55, ISF 50.00, HMF 1.88)
+  cheapest: lcl
+
+E1 phone case, larger order: 3000 units x $1.00 FOB, tariff 12.8%, 150 kg, 0.78 CBM, HTS codes 1 
+  goods+duty = $3,384.00
+  express  total $  5,503.65  per unit $1.83  freight $1,875.90  customs $243.75 (formal: MPF 34.58, broker 130.00, handling 25.00, bond 54.17)
+  air      total $  5,315.25  per unit $1.77  freight $1,687.50  customs $243.75 (formal: MPF 34.58, broker 130.00, handling 25.00, bond 54.17)
+  lcl      total $  4,643.14  per unit $1.55  freight $930.00  customs $329.14 (formal: MPF 34.58, broker 150.00, handling 25.00, bond 65.81, ISF 50.00, HMF 3.75)
+  cheapest: lcl
+
+Consolidated: 20 E1 templates x 500: 10000 units x $1.00 FOB, tariff 12.8%, 500 kg, 2.60 CBM, HTS codes 1 (same HTS; vs 20 separate 500-unit shipments)
+  goods+duty = $11,280.00
+  express  not offered (chargeable > 300 kg)
+  air      total $ 16,800.10  per unit $1.68  freight $5,275.00  customs $245.10 (formal: MPF 34.64, broker 130.00, handling 25.00, bond 55.46)
+  lcl      total $ 13,594.77  per unit $1.36  freight $1,938.00  customs $376.77 (formal: MPF 34.64, broker 150.00, handling 25.00, bond 104.63, ISF 50.00, HMF 12.50)
+  cheapest: lcl
+  20 separate shipments by express: per unit $1.82; consolidated LCL per unit $1.36; FCL freight lower bound $8,460 alone = $0.85/unit
+
+=== Illustrative: median toy rival, one month consolidated (c_D,j basis) ===
+
+Rival toy store, monthly: 1371 units x $14.27 FOB, tariff 0.0%, 808 kg, 5.37 CBM, HTS codes 3 (rev $0.75M/yr, AOV $45.6, 1.3 lb, 9.4 lb/ft3; target landed $17.30)
+  goods+duty = $19,567.69
+  express  not offered (chargeable > 300 kg)
+  air      total $ 29,227.15  per unit $21.32  freight $9,340.46  customs $319.00 (formal: MPF 67.78, broker 130.00, handling 25.00, bond 96.21)
+  lcl      total $ 23,712.82  per unit $17.30  freight $3,682.50  customs $462.63 (formal: MPF 67.78, broker 150.00, handling 25.00, bond 145.38, ISF 50.00, HMF 24.46)
+  cheapest: lcl
+  allocated freight + fees per unit by lcl: $3.02; FCL freight lower bound alone $6.17/unit
+
+=== Cheapest mode by batch weight (dense: 192 kg/CBM, $20 FOB/kg, like phone cases; bulky: 53 kg/CBM, $15 FOB/kg, like plush; tariff 12.8%) ===
+  dense  10kg:express  25kg:express  50kg:express  75kg:express  100kg:lcl  150kg:lcl  200kg:lcl  300kg:lcl  500kg:lcl  1000kg:lcl
+  bulky  10kg:express  25kg:air  50kg:lcl  75kg:lcl  100kg:lcl  150kg:lcl  200kg:lcl  300kg:lcl  500kg:lcl  1000kg:lcl
+
+  transitions of the cheapest mode by density (kg/CBM), 5 kg steps, FOB $15/kg, tariff 12.8%:
+     30 kg/CBM  from 5kg (0.17 CBM): express; from 15kg (0.50 CBM): air; from 20kg (0.67 CBM): lcl
+     53 kg/CBM  from 5kg (0.09 CBM): express; from 20kg (0.38 CBM): air; from 30kg (0.57 CBM): lcl
+    100 kg/CBM  from 5kg (0.05 CBM): express; from 40kg (0.40 CBM): air; from 55kg (0.55 CBM): lcl
+    150 kg/CBM  from 5kg (0.03 CBM): express; from 55kg (0.37 CBM): air; from 85kg (0.57 CBM): lcl
+    192 kg/CBM  from 5kg (0.03 CBM): express; from 95kg (0.49 CBM): lcl
+    300 kg/CBM  from 5kg (0.02 CBM): express; from 100kg (0.33 CBM): lcl
+  air is cheapest only in a narrow band of bulky goods (about 0.35-0.65 CBM, lighter than about 150 kg/CBM); otherwise it is the fast option above the express cap
+  bulky goods (volumetric weight dominates): express cheaper than air below 0.36 CBM; express cap 300 kg = 1.50 CBM
+
+=== Appendix A: m_n (expected cheapest quote factor, pool size n) ===
+  n =  3: m_n = 0.895
+  n =  4: m_n = 0.860
+  n =  5: m_n = 0.835
+  n =  6: m_n = 0.817
+  n =  7: m_n = 0.802
+  n =  8: m_n = 0.790
+  n =  9: m_n = 0.779
+  n = 10: m_n = 0.770
+  n = 11: m_n = 0.763
+  n = 12: m_n = 0.755
+
+=== Appendix B: lot rejection rate at AQL 2.5, level II (random supplier, random batch) ===
+  theta_med 0.025: non-textile lots 500/1000/2000 -> 15%/15%/18%; textile -> 22%/21%/25%
+  theta_med 0.035: non-textile lots 500/1000/2000 -> 24%/24%/27%; textile -> 32%/32%/36%
+  theta_med 0.040: non-textile lots 500/1000/2000 -> 28%/28%/32%; textile -> 36%/37%/42%
+  theta_med 0.045: non-textile lots 500/1000/2000 -> 31%/32%/36%; textile -> 40%/41%/46%

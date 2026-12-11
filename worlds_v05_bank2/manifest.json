@@ -1,0 +1,793 @@
+{
+ "accepted": [
+  39,
+  40,
+  41,
+  42,
+  44,
+  49,
+  52,
+  53,
+  56,
+  58,
+  61,
+  63
+ ],
+ "categories": {
+  "a_max_feasible": 2,
+  "attempted": 78
+ },
+ "causes": {
+  "accessories:E": 1,
+  "accessories:Rev": 1,
+  "accessories:beta0_ratio": 1,
+  "accessories:conv": 1,
+  "accessories:cpc": 1,
+  "accessories:gruen": 5,
+  "accessories:share_org": 1,
+  "apparel:E": 4,
+  "apparel:Rev": 1,
+  "apparel:conv": 1,
+  "apparel:cpc": 7,
+  "apparel:deal": 5,
+  "apparel:e_nrev": 3,
+  "apparel:e_rating": 3,
+  "apparel:gruen": 4,
+  "apparel:len_stat": 1,
+  "apparel:lift_len": 1,
+  "toys:E": 3,
+  "toys:beta0_ratio": 1,
+  "toys:cpc": 5,
+  "toys:deal": 1,
+  "toys:dip": 1,
+  "toys:e_LR": 1,
+  "toys:e_nrev": 1,
+  "toys:e_rating": 1,
+  "toys:gruen": 8,
+  "toys:s_aw": 1
+ },
+ "discard_rate": 0.5384615384615384,
+ "discarded": {
+  "38": [
+   "toys:cpc",
+   "toys:gruen",
+   "accessories:gruen"
+  ],
+  "43": [
+   "toys:gruen",
+   "apparel:E",
+   "apparel:Rev",
+   "apparel:conv",
+   "apparel:cpc",
+   "apparel:deal",
+   "apparel:e_nrev",
+   "apparel:e_rating",
+   "apparel:gruen",
+   "apparel:len_stat",
+   "apparel:lift_len"
+  ],
+  "45": [
+   "toys:gruen",
+   "apparel:cpc"
+  ],
+  "46": [
+   "toys:cpc",
+   "apparel:cpc",
+   "accessories:E",
+   "accessories:Rev",
+   "accessories:beta0_ratio",
+   "accessories:conv",
+   "accessories:cpc",
+   "accessories:share_org"
+  ],
+  "47": [
+   "apparel:cpc",
+   "apparel:gruen",
+   "accessories:gruen"
+  ],
+  "48": [
+   "toys:cpc",
+   "apparel:cpc",
+   "accessories:gruen"
+  ],
+  "50": [
+   "toys:gruen",
+   "apparel:E",
+   "apparel:cpc"
+  ],
+  "51": [
+   "toys:e_LR",
+   "toys:gruen",
+   "accessories:gruen"
+  ],
+  "54": [
+   "toys:E",
+   "toys:beta0_ratio",
+   "toys:s_aw",
+   "apparel:gruen"
+  ],
+  "55": [
+   "apparel:deal"
+  ],
+  "57": [
+   "accessories:gruen"
+  ],
+  "59": [
+   "toys:cpc",
+   "toys:gruen",
+   "apparel:cpc",
+   "apparel:deal"
+  ],
+  "60": [
+   "toys:E",
+   "toys:deal",
+   "toys:dip",
+   "toys:e_nrev",
+   "toys:e_rating",
+   "toys:gruen",
+   "apparel:E",
+   "apparel:deal",
+   "apparel:e_nrev",
+   "apparel:e_rating",
+   "apparel:gruen"
+  ],
+  "62": [
+   "toys:E",
+   "toys:cpc",
+   "toys:gruen",
+   "apparel:E",
+   "apparel:deal",
+   "apparel:e_nrev",
+   "apparel:e_rating"
+  ]
+ },
+ "n_accept": 12,
+ "rows": {
+  "38": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "cpc",
+     "0.05734807497049266"
+    ],
+    [
+     "toys",
+     "gruen",
+     "0.13539941362487395"
+    ],
+    [
+     "accessories",
+     "gruen",
+     "0.08194129550501256"
+    ]
+   ],
+   "hash": "e8391e123aa3cea024004c1088a9c76e43f2cbfe5f6fdc0287c102608162061f",
+   "seconds": 849.4369859695435,
+   "seed": 38
+  },
+  "39": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "12b7b8093144377449e1f5a53bed77448a727b6c83b4fb541e78cf9608d2c721",
+   "seconds": 225.29742908477783,
+   "seed": 39
+  },
+  "40": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "3c4a3a894f14cbb8a1856e939ab0b0c6bc10da680779456cda84893c7942c807",
+   "seconds": 337.7927358150482,
+   "seed": 40
+  },
+  "41": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "760530bb88b718e17db9763e73d540b775e6513357a138120785f8f2046472b8",
+   "seconds": 278.2531659603119,
+   "seed": 41
+  },
+  "42": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "cc77bbfd83f5d4be6df0fc83401d4f93c64a688e2a7726bcaa8bedaf1a377595",
+   "seconds": 233.17463397979736,
+   "seed": 42
+  },
+  "43": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "gruen",
+     "0.05275191716336369"
+    ],
+    [
+     "apparel",
+     "E",
+     "0.22013710597615566"
+    ],
+    [
+     "apparel",
+     "Rev",
+     "0.043849519528542436"
+    ],
+    [
+     "apparel",
+     "conv",
+     "0.02581038516482681"
+    ],
+    [
+     "apparel",
+     "cpc",
+     "0.17577688113095724"
+    ],
+    [
+     "apparel",
+     "deal",
+     "0.004222017224346758"
+    ],
+    [
+     "apparel",
+     "e_nrev",
+     "0.024992339376923356"
+    ],
+    [
+     "apparel",
+     "e_rating",
+     "0.0148420920961716"
+    ],
+    [
+     "apparel",
+     "gruen",
+     "0.23787037379186232"
+    ],
+    [
+     "apparel",
+     "len_stat",
+     "0.0012072413688184608"
+    ],
+    [
+     "apparel",
+     "lift_len",
+     "0.017469677604296407"
+    ]
+   ],
+   "hash": "5f5e8060f6a6751f413fd2ca486ee20c6029ce34c6081b155c6d5d6507aba267",
+   "seconds": 593.4423549175262,
+   "seed": 43
+  },
+  "44": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "df5e7d85453af3224a8919131139078a2b6a12852808bd9ea0ea12510002bb21",
+   "seconds": 233.15799283981323,
+   "seed": 44
+  },
+  "45": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "gruen",
+     "0.08328702694458295"
+    ],
+    [
+     "apparel",
+     "cpc",
+     "1.6538696118871878"
+    ]
+   ],
+   "hash": "d5fcbd4d9ba9889ee751e5023d65a04abc1a2df081c5584a364455413c5b9551",
+   "seconds": 710.3505289554596,
+   "seed": 45
+  },
+  "46": {
+   "a_max_feasible": {
+    "accessories": true,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "cpc",
+     "0.12420784202373514"
+    ],
+    [
+     "apparel",
+     "cpc",
+     "0.2102338647521409"
+    ],
+    [
+     "accessories",
+     "E",
+     "0.18683658709912687"
+    ],
+    [
+     "accessories",
+     "Rev",
+     "0.023558469539514793"
+    ],
+    [
+     "accessories",
+     "beta0_ratio",
+     "0.11990727501512688"
+    ],
+    [
+     "accessories",
+     "conv",
+     "0.010052478025817213"
+    ],
+    [
+     "accessories",
+     "cpc",
+     "0.017729613893812446"
+    ],
+    [
+     "accessories",
+     "share_org",
+     "0.03561805609661395"
+    ]
+   ],
+   "hash": "b18e4a69e26843721ce48fb306ac5ef1eb0dbc8b6703f8d3bb3379b46217de57",
+   "seconds": 916.3201069831848,
+   "seed": 46
+  },
+  "47": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "apparel",
+     "cpc",
+     "2.184973207109367"
+    ],
+    [
+     "apparel",
+     "gruen",
+     "0.24430705301236"
+    ],
+    [
+     "accessories",
+     "gruen",
+     "0.21852797006473634"
+    ]
+   ],
+   "hash": "3060bede0c5b4512984ca5b41d122306c04ab9d34ba3eb60efde6a6e7d698006",
+   "seconds": 1342.3341732025146,
+   "seed": 47
+  },
+  "48": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "cpc",
+     "1.9415943634392239"
+    ],
+    [
+     "apparel",
+     "cpc",
+     "0.14736771964491902"
+    ],
+    [
+     "accessories",
+     "gruen",
+     "0.08353354060462143"
+    ]
+   ],
+   "hash": "e6648097313a89d4956e0a982e4db03d1849f6c0e90ee45e28f2901831d2be53",
+   "seconds": 1137.6174337863922,
+   "seed": 48
+  },
+  "49": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "3e726ae15d1f1b237282e693edcfeb8eba30c96b445fd96d734f500d61ec4834",
+   "seconds": 296.50689601898193,
+   "seed": 49
+  },
+  "50": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "gruen",
+     "0.14315905953732205"
+    ],
+    [
+     "apparel",
+     "E",
+     "0.01029570222918863"
+    ],
+    [
+     "apparel",
+     "cpc",
+     "0.3993267794656927"
+    ]
+   ],
+   "hash": "69ce8d25b19259d0d741f9962fb2c179de45a01ab61bdc01774a4f7ebf931ccc",
+   "seconds": 1126.8200750350952,
+   "seed": 50
+  },
+  "51": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": true
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "e_LR",
+     "0.09210625908101266"
+    ],
+    [
+     "toys",
+     "gruen",
+     "0.12170359273999803"
+    ],
+    [
+     "accessories",
+     "gruen",
+     "0.14538121246663027"
+    ]
+   ],
+   "hash": "8b2594ecdb177f33dcba280df6fe1dcdd3fbc3a3d0512083598bb0febc7fc791",
+   "seconds": 868.3421630859375,
+   "seed": 51
+  },
+  "52": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "0f9dc48b6dd9dd34074e1b852e89d0036d9dfaaae25a10591c565d93907468ba",
+   "seconds": 221.58478116989136,
+   "seed": 52
+  },
+  "53": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "7e99a2339b0ad8939d3c9e354ee70477dda6c14ff6ae145fd70858cba73d8d54",
+   "seconds": 233.12064695358276,
+   "seed": 53
+  },
+  "54": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "E",
+     "0.033857803539413256"
+    ],
+    [
+     "toys",
+     "beta0_ratio",
+     "0.010951858675426696"
+    ],
+    [
+     "toys",
+     "s_aw",
+     "0.010105629440194441"
+    ],
+    [
+     "apparel",
+     "gruen",
+     "0.05974696110027283"
+    ]
+   ],
+   "hash": "cda480d653654cb31a670520505880a4bdd5ba8054f4e5e919361dd09d86df9a",
+   "seconds": 1079.0817580223083,
+   "seed": 54
+  },
+  "55": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "apparel",
+     "deal",
+     "0.002176258061668296"
+    ]
+   ],
+   "hash": "ace1e0d0eb05a81fbe30851a1d1953383c70ceabb8945522c7a84ec8e549c526",
+   "seconds": 334.2286539077759,
+   "seed": 55
+  },
+  "56": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "1ebd9723eefab5e2609db680f2b1456505661d461f61534aadeade16b233a473",
+   "seconds": 218.22103905677795,
+   "seed": 56
+  },
+  "57": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "accessories",
+     "gruen",
+     "0.13869834808210257"
+    ]
+   ],
+   "hash": "1dcfcdde3ca45307a4abb1f1972278a302d6818f5829c08da8e1df5721a16695",
+   "seconds": 659.9418051242828,
+   "seed": 57
+  },
+  "58": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "875cf9f7000e3671ac753a59366521a80434056293f7e04afe7c15eb1339f7fd",
+   "seconds": 455.7367539405823,
+   "seed": 58
+  },
+  "59": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "cpc",
+     "0.2671730858773014"
+    ],
+    [
+     "toys",
+     "gruen",
+     "0.05118028770536176"
+    ],
+    [
+     "apparel",
+     "cpc",
+     "0.03265948286316145"
+    ],
+    [
+     "apparel",
+     "deal",
+     "0.005914354967056362"
+    ]
+   ],
+   "hash": "3178ca6d735f40881f098939aa5b82e878c8bf22293476a5ee9ed901d3904902",
+   "seconds": 2083.9383487701416,
+   "seed": 59
+  },
+  "60": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "E",
+     "0.015153609498989251"
+    ],
+    [
+     "toys",
+     "deal",
+     "0.013130506224534044"
+    ],
+    [
+     "toys",
+     "dip",
+     "0.012664705439930257"
+    ],
+    [
+     "toys",
+     "e_nrev",
+     "0.015153323182699907"
+    ],
+    [
+     "toys",
+     "e_rating",
+     "0.013917005571173258"
+    ],
+    [
+     "toys",
+     "gruen",
+     "0.10042527160736808"
+    ],
+    [
+     "apparel",
+     "E",
+     "0.014446542259296757"
+    ],
+    [
+     "apparel",
+     "deal",
+     "0.022348803453523025"
+    ],
+    [
+     "apparel",
+     "e_nrev",
+     "0.020393269770038636"
+    ],
+    [
+     "apparel",
+     "e_rating",
+     "0.018027386404952606"
+    ],
+    [
+     "apparel",
+     "gruen",
+     "0.06893314243098869"
+    ]
+   ],
+   "hash": "1d19d0df069082ae7db5be5a22a72790f43c85a7d523aae830a00a18d4b65cda",
+   "seconds": 803.5311870574951,
+   "seed": 60
+  },
+  "61": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "1f650093a8c4dbc7f517e08e03f5cd6d924664a099a63ec3b4feef46effc4509",
+   "seconds": 420.3480942249298,
+   "seed": 61
+  },
+  "62": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "E",
+     "0.018464200977625023"
+    ],
+    [
+     "toys",
+     "cpc",
+     "0.9875728336029608"
+    ],
+    [
+     "toys",
+     "gruen",
+     "0.07947074479400645"
+    ],
+    [
+     "apparel",
+     "E",
+     "0.021944894908097368"
+    ],
+    [
+     "apparel",
+     "deal",
+     "0.008914024408730986"
+    ],
+    [
+     "apparel",
+     "e_nrev",
+     "0.015821174372748104"
+    ],
+    [
+     "apparel",
+     "e_rating",
+     "0.011078407931231826"
+    ]
+   ],
+   "hash": "3ce091e18cc97d7bbbfe94999218815dd7d90bf3c39c357f08b0a865a13499c4",
+   "seconds": 1451.3032581806183,
+   "seed": 62
+  },
+  "63": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "2994bb96ec45f042ad176e535344acc54488afe4ded2c3e5a1c1a75980f26e18",
+   "seconds": 324.23602771759033,
+   "seed": 63
+  }
+ }
+}

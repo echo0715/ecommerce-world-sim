@@ -1,0 +1,155 @@
+{
+ "accepted": [
+  901,
+  903,
+  906
+ ],
+ "categories": {
+  "a_max_feasible": 0,
+  "attempted": 18
+ },
+ "causes": {
+  "accessories:E": 1,
+  "accessories:deal": 1,
+  "accessories:e_nrev": 1,
+  "accessories:e_rating": 1,
+  "accessories:gruen": 1,
+  "apparel:gruen": 2,
+  "toys:gruen": 1
+ },
+ "discard_rate": 0.5,
+ "discarded": {
+  "902": [
+   "toys:gruen",
+   "apparel:gruen"
+  ],
+  "904": [
+   "apparel:gruen"
+  ],
+  "905": [
+   "accessories:E",
+   "accessories:deal",
+   "accessories:e_nrev",
+   "accessories:e_rating",
+   "accessories:gruen"
+  ]
+ },
+ "n_accept": 3,
+ "rows": {
+  "901": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "242d54c639d8821e1c2be7779c7eaaf067e245014fff3f16d278cc7caae1b864",
+   "seconds": 186.89369201660156,
+   "seed": 901
+  },
+  "902": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "toys",
+     "gruen",
+     "0.10323678821719423"
+    ],
+    [
+     "apparel",
+     "gruen",
+     "0.06478940148846674"
+    ]
+   ],
+   "hash": "0d1a344537914d8dc89a9c30002531b263890de60e599572fd1bc3168ced04a9",
+   "seconds": 988.4066801071167,
+   "seed": 902
+  },
+  "903": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "7f31f1752fbf1ceff7be7356eca98ede8b60f99e87d28a3738000ad347c8b58b",
+   "seconds": 184.1717827320099,
+   "seed": 903
+  },
+  "904": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "apparel",
+     "gruen",
+     "0.11999413035284817"
+    ]
+   ],
+   "hash": "d835f246a4c73ae1360ab1d7094ce3d7b1bb82d66f1bc313cc19b0e955e7d270",
+   "seconds": 539.8267879486084,
+   "seed": 904
+  },
+  "905": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": false,
+   "causes": [
+    [
+     "accessories",
+     "E",
+     "0.017177620164173568"
+    ],
+    [
+     "accessories",
+     "deal",
+     "0.0050442088561938325"
+    ],
+    [
+     "accessories",
+     "e_nrev",
+     "0.018683899475377963"
+    ],
+    [
+     "accessories",
+     "e_rating",
+     "0.017730388311672174"
+    ],
+    [
+     "accessories",
+     "gruen",
+     "0.09467060772596037"
+    ]
+   ],
+   "hash": "15515b2a450641136dccb5a533507a49eaee7b313f4d3a9d3a27b9c7b66d9c88",
+   "seconds": 468.8642067909241,
+   "seed": 905
+  },
+  "906": {
+   "a_max_feasible": {
+    "accessories": false,
+    "apparel": false,
+    "toys": false
+   },
+   "accepted": true,
+   "causes": [],
+   "hash": "3a162c521f7553ed7a24dae402f2d911bf2eaa7e84ab45ab66d908cd5c92e928",
+   "seconds": 158.11951613426208,
+   "seed": 906
+  }
+ }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# outputs of your own runs
+results/
+# accept_v05.py writes its round-2 cache and report next to itself; the frozen reference copies are in reference/round2/
+/accept_v05_r2_cache.jsonl
+/accept_v05_r2_output.txt
+/accept_v05_r2_results.json
+/accept_v05_r2_run.log
+.claude/
