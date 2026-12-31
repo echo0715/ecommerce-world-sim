@@ -1,4 +1,8 @@
-# tested with Python 3.13.5, numpy 2.3.2, scipy 1.16.3
-numpy>=2.3
-scipy>=1.16
-pytest>=8        # only for sim05/tests
+# Exact versions of the recorded runs (Python 3.13.5). Newer numpy / scipy may change scores in the last digits,
+# newer anthropic versions are untested.
+numpy==2.3.2
+scipy==1.16.3
+anthropic==0.76.0
+boto3==1.43.5        # boto3 and botocore: only for the models on Amazon Bedrock
+botocore==1.43.5
+pytest==9.0.2        # only for the tests

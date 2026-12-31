@@ -10,3 +10,12 @@ results/
 /accept_v05_r2_results.json
 /accept_v05_r2_run.log
 .claude/
+# local secrets (API keys)
+.env
+.venv/
+# research scratch, not needed to run anything (about 1.9 GB)
+/checks/
+# working copies of the files in docs/
+/ecommerce-benchmark-design.md
+/price-level-sources.md
+/world-model-spec.md

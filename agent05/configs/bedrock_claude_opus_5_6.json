@@ -1,0 +1,23 @@
+{
+  "_notes": "7 roles (agent05) on Claude Opus 5.6, through Amazon Bedrock (Converse API, bedrock.py). Merged over agent05/params.json. No spending cap: the episode runs to its end (add usd_cap here or --usd-cap on the command line to set one). Credentials come from the usual AWS lookup or the AWS_ lines of the repo-root .env. region: null = AWS_REGION or the AWS profile, else us-east-1. arn_env: when that variable (or .env line) is set, its inference profile ARN is called instead of id. extra_fields: \"$effort\" stands for model.effort (params.json default 'high'). backoff: an outage of up to 3 h pauses the episode instead of ending it. cache_points: explicit prompt caching. append_only: earlier messages are never changed, which this model requires. For Claude Sonnet 5.6 only the id changes (global.anthropic.claude-sonnet-5-6).",
+  "model": {
+    "provider": "bedrock",
+    "id": "global.anthropic.claude-opus-5-6",
+    "region": null,
+    "arn_env": "AWS_BEDROCK_ARN_CLAUDE",
+    "context_window": 1000000,
+    "timeout_s": 600.0,
+    "extra_fields": {
+      "output_config": {
+        "effort": "$effort"
+      }
+    },
+    "cache_points": true,
+    "append_only": true
+  },
+  "backoff": {
+    "initial_s": 30,
+    "max_wait_s": 600,
+    "total_s": 10800
+  }
+}

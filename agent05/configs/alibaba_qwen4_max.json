@@ -1,0 +1,16 @@
+{
+  "_notes": "7 roles (agent05) on Qwen4 Max, through Alibaba Cloud Model Studio's Anthropic-format endpoint (Singapore). Merged over agent05/params.json. No spending cap: the episode runs to its end (add usd_cap here or --usd-cap on the command line to set one). Effort levels: low, high, xhigh (params.json default 'high'). backoff: an outage of up to 3 h pauses the episode instead of ending it. The key comes from $DASHSCOPE_API_KEY, else the line DASHSCOPE_API_KEY=... of the repo-root .env (git-ignored). For another region or a workspace address change base_url.",
+  "model": {
+    "id": "qwen4-max",
+    "context_window": 1000000,
+    "base_url": "https://dashscope-intl.aliyuncs.com/apps/anthropic",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "api_key_dotenv": "DASHSCOPE_API_KEY",
+    "timeout_s": 600.0
+  },
+  "backoff": {
+    "initial_s": 30,
+    "max_wait_s": 600,
+    "total_s": 10800
+  }
+}

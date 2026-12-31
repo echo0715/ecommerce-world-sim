@@ -1,0 +1,17 @@
+{
+  "_notes": "One agent owning every action field (agent05solo; the work and research minutes of all 7 roles) on Gemini 4 Carbon, through the Gemini API (generateContent, gemini.py). Merged over agent05solo/params.json. No spending cap: the episode runs to its end (add usd_cap here or --usd-cap on the command line to set one). Effort levels: low, medium, high (params.json default 'high'), sent as thinkingLevel. max_tokens includes thinking; Google advises at least 32768. backoff: an outage of up to 3 h pauses the episode instead of ending it. Prompt caching is automatic. The key comes from $GEMINI_API_KEY, else the line GEMINI_API_KEY=... of the repo-root .env (git-ignored).",
+  "model": {
+    "provider": "gemini",
+    "id": "gemini-4-carbon",
+    "context_window": 1048576,
+    "api_key_env": "GEMINI_API_KEY",
+    "api_key_dotenv": "GEMINI_API_KEY",
+    "timeout_s": 600.0,
+    "max_tokens": 32768
+  },
+  "backoff": {
+    "initial_s": 30,
+    "max_wait_s": 600,
+    "total_s": 10800
+  }
+}

@@ -6,6 +6,7 @@
     python3 run_world.py --world 906 --bank prior                 # a tuning (prior) world
     python3 run_world.py --world 39 --check                       # same run as accept_v05 and compare with reference/
     python3 run_world.py --world 39 --policy swB --shock --check  # tariff +20 points from day 540 ('+shock' records)
+    python3 run_world.py --world 39 --horizon 60 --agent agent05/params.json --agent-model echo
 
 This is a thin wrapper around sim05.run (it does not change the simulator).  Set PYTHONHASHSEED=0 for runs that must
 match the reference records bit for bit (the wrapper re-executes itself with it when --check is given).
@@ -36,6 +37,7 @@ def list_all():
     for name, folder in BANKS.items():
         print('%-6s %s: worlds %s' % (name, os.path.relpath(folder, HERE), accepted(folder)))
     print('policies: baseline, do_nothing, ' + ', '.join(sorted(strategies.STRATEGY_TABLE)))
+    print('agent05: --agent agent05/params.json --agent-model echo|<model id> [--agent-rep R] [--trace DIR]')
 
 
 def main(argv=None):
@@ -52,12 +54,22 @@ def main(argv=None):
     ap.add_argument('--check', action='store_true',
                     help='run exactly as accept_v05 does and compare score and series hash with reference/round2')
     ap.add_argument('--json', default=None, help='write the full result here')
+    ap.add_argument('--agent', default=None, help='agent05 params json; given = run agent05.LLMAgent instead of --policy')
+    ap.add_argument('--agent-model', default=None, help="model id (e.g. claude-opus-5-5), or 'echo' (offline)")
+    ap.add_argument('--agent-rep', type=int, default=0, help='repetition index of the LLM run (the world stays the same)')
+    ap.add_argument('--trace', default=None, help='agent05 trace folder')
     a = ap.parse_args(argv)
     if a.list:
         list_all()
         return 0
     if a.world is None:
         ap.error('--world is required (or --list)')
+    if a.agent is not None and a.check:
+        ap.error('--agent cannot be combined with --check (reference/round2 holds scripted policies only)')
+    if a.agent is not None and os.environ.get('PYTHONHASHSEED') != '0':
+        env = dict(os.environ, PYTHONHASHSEED='0')
+        return subprocess.call([sys.executable, os.path.abspath(__file__)] + list(sys.argv[1:] if argv is None else argv),
+                               env=env)
     if a.check and os.environ.get('PYTHONHASHSEED') != '0':
         env = dict(os.environ, PYTHONHASHSEED='0')
         return subprocess.call([sys.executable, os.path.abspath(__file__)] + list(sys.argv[1:] if argv is None else argv),
@@ -86,7 +98,11 @@ def main(argv=None):
         options['fixed_T'] = a.fixed_T
     if a.horizon is not None:
         options['horizon'] = a.horizon
-    pol = make_policy(a.policy, world, **kw)
+    if a.agent is not None:
+        from agent05 import LLMAgent
+        pol = LLMAgent(world.seed, params=a.agent, model=a.agent_model, rep=a.agent_rep, trace_dir=a.trace)
+    else:
+        pol = make_policy(a.policy, world, **kw)
     res = RUN.run_policy(world, pol, run_seed=a.seed, **options)
     d = res.data
     print('world %d (%s) seed %d policy %s: T %s, days %d, score %.2f, liquidation equity %.2f, bankrupt day %s, '

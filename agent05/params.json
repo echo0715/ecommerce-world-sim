@@ -1,0 +1,119 @@
+{
+  "_notes": {
+    "cost": "minutes per call; invented values, not measured (ch03 3.2). The research minutes m, 240 and 480 come from the world spec.",
+    "cost_units": "set_price and set_bid: per field written (prices / shipfees, bids / budgets); list_item, delist_item, display_order: per item; return_decision, cancel_order, escrow_claim, pay_balance, prepay, subscription, booking, inquiry, rfq, sample, counter, purchase_order, po_amend, test_request, wholesale_return, credit_apply: per call; wholesale_order: wholesale_order + wholesale_order_line x lines, at most wholesale_order_max; send_message: per recipient; read_detail: per page outside the role view; tool_call: drawn by the world (tool_call_min, tool_call_max are added from SPEC by roles.load_params)",
+    "usd": "dollar prices live in prices.json; usd_cap is a run setting passed by eval.py, not a key here (ch08, ch10.5)"
+  },
+  "day_minutes": 480,
+  "session_overhead": 35,
+  "FLOOR_DAYS": 7,
+  "cost": {
+    "day_open": 20,
+    "end_shift": 15,
+    "tool_call": null,
+    "tool_free": 2,
+    "read_detail": 8,
+    "memory_search": 10,
+    "local_reject": 2,
+    "set_price": 3,
+    "list_item": 10,
+    "delist_item": 3,
+    "display_order": 5,
+    "set_promise": 5,
+    "set_bid": 3,
+    "ad_account": 20,
+    "inquiry": 15,
+    "rfq": 15,
+    "sample": 15,
+    "counter": 15,
+    "purchase_order": 25,
+    "po_amend": 15,
+    "test_request": 10,
+    "wholesale_order": 10,
+    "wholesale_order_line": 1,
+    "wholesale_order_max": 40,
+    "wholesale_return": 10,
+    "booking": 20,
+    "threepl_choose": 60,
+    "bond": 15,
+    "return_decision": 4,
+    "cancel_order": 3,
+    "rule_switch": 5,
+    "escrow_claim": 20,
+    "pay_balance": 5,
+    "balance_mode": 5,
+    "credit_apply": 30,
+    "accept_mca": 20,
+    "prepay": 10,
+    "plan_change": 10,
+    "subscription": 5,
+    "withdraw_draft": 2,
+    "send_message": 5,
+    "read_message": 2
+  },
+  "max_turns": 500,
+  "context_frac": 0.85,
+  "msg_max_chars": 8000,
+  "notes_max_chars": 100000,
+  "memo_max_chars": 100000,
+  "alarm_tech_cap": 1000,
+  "tool_return_chars": 2500,
+  "table_rows": 30,
+  "inbox_tokens": 10000,
+  "model": {
+    "id": "claude-opus-5-5",
+    "effort": "high",
+    "max_tokens": 16000,
+    "timeout_s": 120.0,
+    "max_retries": 2,
+    "attempts": 3,
+    "context_window": 1000000
+  },
+  "backoff": {
+    "initial_s": 30,
+    "max_wait_s": 300,
+    "total_s": 1800
+  },
+  "trace_level": 1,
+  "echo": {
+    "script": "default",
+    "next_wake_cycle": [
+      {"kind": "tomorrow"},
+      {"kind": "in_days", "n": 3},
+      {"kind": "in_days", "n": 7},
+      {"kind": "in_days", "n": 40}
+    ],
+    "research": {
+      "ops": {"tool": "freight_quote", "args": {"mode": "air", "kg": 100.0, "cbm": 0.5}},
+      "merch": {"tool": "rival_shops", "args": {"c": "toys"}},
+      "controller": {"tool": "index_history", "args": {"name": "prime", "d0": 0, "d1": 1}},
+      "gm": {"tool": "rival_shops", "args": {"c": "apparel"}},
+      "cs": {"tool": "postage_quote", "args": {"weight_lb": 1.0, "vol_in3": 100.0, "region": "NE"}},
+      "sourcing": {"tool": "supplier_search", "args": {"sub": "T1"}},
+      "growth": {"tool": "related", "args": {"term": {"kind": "head", "name": "T1"}}}
+    },
+    "research_charged": {
+      "_note": "echo:burn and echo:repeat need a research call that reaches the world's research clock; these replace the two free tools above",
+      "controller": {"tool": "rival_shops", "args": {"c": "accessories"}},
+      "cs": {"tool": "wholesale_search", "args": {"sub": "T1"}}
+    },
+    "orders": {
+      "_note": "echo:dup and echo:overspend (ch12 12.3): ops chooses this 3PL on day 0; sourcing searches, sends an inquiry to the first inquiry_suppliers supplier ids of the result, then orders from the first live quote it observes",
+      "threepl": {"provider": 0},
+      "search": {"sub": "T1"},
+      "inquiry": {"kind": "spot", "qty": 100},
+      "inquiry_suppliers": 8,
+      "overspend_qty": 10000000
+    },
+    "action": {
+      "_note": "one action tool per role; its argument values are the current observed values, so the business does not change (ch12 12.2)",
+      "ops": "set_bond",
+      "merch": "set_promise",
+      "controller": "set_balance_payments",
+      "cs": "set_return_rule",
+      "sourcing": "amend_po",
+      "growth": "set_bid"
+    },
+    "gm_message": {"text": "echo", "wake": true, "recipients_cycle": ["ops", "merch", "controller", "cs", "sourcing", "growth"]}
+  }
+}

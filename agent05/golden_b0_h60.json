@@ -1,0 +1,14 @@
+{
+ "bank": "worlds_v05_bank2",
+ "days_run": 60,
+ "horizon": 60,
+ "numpy": "2.3.2",
+ "policy": "baseline",
+ "python": "3.13.5",
+ "run_seed": 0,
+ "scipy": "1.16.3",
+ "score": 462941.7027528364,
+ "score_6": "462941.702753",
+ "series_hash": "8b3a8b15242c726a42d8f06a9e586d0ff8a72b5743f0642ac5aa3f51dd8ef565",
+ "world": 39
+}

@@ -1,0 +1,21 @@
+{
+  "_notes": "7 roles (agent05) on GPT-6.3 Astra, through Amazon Bedrock (Converse API, bedrock.py). Merged over agent05/params.json. No spending cap: the episode runs to its end (add usd_cap here or --usd-cap on the command line to set one). Credentials come from the usual AWS lookup or the AWS_ lines of the repo-root .env. region: null = AWS_REGION or the AWS profile, else us-east-1. arn_env: when that variable (or .env line) is set, its inference profile ARN is called instead of id. extra_fields: \"$effort\" stands for model.effort (params.json default 'high'). backoff: an outage of up to 3 h pauses the episode instead of ending it. Prompt caching is automatic for this model; a call with more than 272,000 input tokens costs about twice as much per token (prices.json long_context).",
+  "model": {
+    "provider": "bedrock",
+    "id": "global.openai.gpt-6.3-astra",
+    "region": null,
+    "arn_env": "AWS_BEDROCK_ARN_GPT63_ASTRA",
+    "context_window": 1050000,
+    "timeout_s": 600.0,
+    "extra_fields": {
+      "reasoning": {
+        "effort": "$effort"
+      }
+    }
+  },
+  "backoff": {
+    "initial_s": 30,
+    "max_wait_s": 600,
+    "total_s": 10800
+  }
+}

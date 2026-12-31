@@ -1,0 +1,17 @@
+{
+  "_notes": "One agent owning every action field (agent05solo; the work and research minutes of all 7 roles) on Kimi-K3.1-Pro, through Tinker's Anthropic-format endpoint. Merged over agent05solo/params.json. No spending cap: the episode runs to its end (add usd_cap here or --usd-cap on the command line to set one). Effort levels Tinker accepts: low, high, max (params.json default 'high'). backoff: a Tinker outage of up to 3 h pauses the episode instead of ending it. reply_block_order: Tinker's chat format cannot take back a reply with text or thinking after a tool call, so such a reply is retried like a malformed one. The key comes from $TINKER_API_KEY, else the line tinker_key=... of the repo-root .env (git-ignored).",
+  "model": {
+    "id": "moonshotai/Kimi-K3.1-Pro:peft:262144",
+    "context_window": 262144,
+    "base_url": "https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api",
+    "api_key_env": "TINKER_API_KEY",
+    "api_key_dotenv": "tinker_key",
+    "timeout_s": 600.0,
+    "reply_block_order": "thinking_text_tools"
+  },
+  "backoff": {
+    "initial_s": 30,
+    "max_wait_s": 600,
+    "total_s": 10800
+  }
+}

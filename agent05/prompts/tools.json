@@ -1,0 +1,1815 @@
+[
+ {
+  "name": "book_shipment",
+  "description": "订一票运输，把已经做好的货从工厂运回，一票可以装多张 PO。写入今天草案的 bookings（列表，每次调用追加一条 ShipmentBooking(po_ids, mode)）。mode 取 express、air、lcl、fcl 之一。分钟：价目键 booking，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "po_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "装进这一票的 PO 编号（po_id）列表"
+    },
+    "mode": {
+     "type": "string",
+     "description": "运输方式：express、air、lcl、fcl 之一"
+    }
+   },
+   "required": [
+    "po_ids",
+    "mode"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "ops",
+  "x-writes": [
+   "bookings"
+  ],
+  "x-cost": "booking"
+ },
+ {
+  "name": "choose_threepl",
+  "description": "选一家 3PL 仓。写入今天草案的 threepl（单值，后写覆盖）：ThreePLChoice(provider, start_day)。provider 是 public.threepl_quotes 的下标：0、1、2。start_day 是开始入驻的日号，省略或为 null 时为动作执行的那天。分钟：价目键 threepl_choose。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": "integer",
+     "description": "public.threepl_quotes 的下标：0、1、2"
+    },
+    "start_day": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "开始入驻的日号；省略或 null 时为动作执行的那天"
+    }
+   },
+   "required": [
+    "provider"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "ops",
+  "x-writes": [
+   "threepl"
+  ],
+  "x-cost": "threepl_choose"
+ },
+ {
+  "name": "set_bond",
+  "description": "设报关保函类型。写入今天草案的 bond（单值，后写覆盖）。kind 取 single 或 continuous。分钟：价目键 bond。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "description": "保函类型：single 或 continuous"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "ops",
+  "x-writes": [
+   "bond"
+  ],
+  "x-cost": "bond"
+ },
+ {
+  "name": "set_price",
+  "description": "设一件商品的价格和运费。price 不为 null 时写入今天草案的 prices[tid]，ship_fee 不为 null 时写入 shipfees[tid]（字典，同一个 tid 后写覆盖）；为 null 的一项不写。分钟：价目键 set_price，price、ship_fee 每写一项算一次。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "tid": {
+     "type": "string",
+     "description": "商品模板 id"
+    },
+    "price": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "商品价格 p（美元，不含运费）；null 表示不写 prices"
+    },
+    "ship_fee": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "运费（美元）；null 表示不写 shipfees"
+    }
+   },
+   "required": [
+    "tid",
+    "price",
+    "ship_fee"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "merch",
+  "x-writes": [
+   "prices",
+   "shipfees"
+  ],
+  "x-cost": "set_price"
+ },
+ {
+  "name": "list_item",
+  "description": "上架一件商品。写入今天草案的 list_items（列表，追加 tid）。分钟：价目键 list_item，每个。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "tid": {
+     "type": "string",
+     "description": "商品模板 id"
+    }
+   },
+   "required": [
+    "tid"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "merch",
+  "x-writes": [
+   "list_items"
+  ],
+  "x-cost": "list_item"
+ },
+ {
+  "name": "delist_item",
+  "description": "下架一件商品。写入今天草案的 delist_items（列表，追加 tid）。分钟：价目键 delist_item，每个。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "tid": {
+     "type": "string",
+     "description": "商品模板 id"
+    }
+   },
+   "required": [
+    "tid"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "merch",
+  "x-writes": [
+   "delist_items"
+  ],
+  "x-cost": "delist_item"
+ },
+ {
+  "name": "set_display_order",
+  "description": "设一个小类里本店商品的陈列顺序。写入今天草案的 display_order[sub] = tids（字典，同一个 sub 后写覆盖）。sub 是小类码，取 T1–T9、A1–A9、E1–E9（共 27 个）。tids 是按陈列先后排好的 tid 列表；空列表表示回到默认顺序。分钟：价目键 display_order，每个小类。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sub": {
+     "type": "string",
+     "description": "小类码：T1–T9、A1–A9、E1–E9（共 27 个）"
+    },
+    "tids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "按陈列先后排好的 tid 列表；空列表表示回到默认顺序"
+    }
+   },
+   "required": [
+    "sub",
+    "tids"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "merch",
+  "x-writes": [
+   "display_order"
+  ],
+  "x-cost": "display_order"
+ },
+ {
+  "name": "set_promise",
+  "description": "设对外承诺的送达天数和快速承诺开关。days 不为 null 时写入今天草案的 promise_days，fast 不为 null 时写入 fast_promise（单值，后写覆盖）；为 null 的一项不写。分钟：价目键 set_promise，每次。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "days": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "承诺送达天数；null 表示不写 promise_days"
+    },
+    "fast": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "快速承诺开关；null 表示不写 fast_promise"
+    }
+   },
+   "required": [
+    "days",
+    "fast"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "merch",
+  "x-writes": [
+   "promise_days",
+   "fast_promise"
+  ],
+  "x-cost": "set_promise"
+ },
+ {
+  "name": "apply_credit",
+  "description": "申请一笔贷款。写入今天草案的 credit_applications（列表，追加 product）；amount 不为 null 时另写入 credit_amounts[product]（字典，后写覆盖）。product 取 sba_micro、sba_7a、online 之一。分钟：价目键 credit_apply，每份（含 credit_amounts）。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "product": {
+     "type": "string",
+     "description": "贷款产品：sba_micro、sba_7a、online 之一"
+    },
+    "amount": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "申请金额（美元）；null 表示不写 credit_amounts"
+    }
+   },
+   "required": [
+    "product",
+    "amount"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "credit_applications",
+   "credit_amounts"
+  ],
+  "x-cost": "credit_apply"
+ },
+ {
+  "name": "accept_mca",
+  "description": "接受当前的 MCA 报价。写入今天草案的 accept_mca = true（单值）。分钟：价目键 accept_mca。",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "accept_mca"
+  ],
+  "x-cost": "accept_mca"
+ },
+ {
+  "name": "prepay",
+  "description": "提前偿还一个产品的欠款。写入今天草案的 prepay[product] = amount（字典，同一个 product 后写覆盖）。product 取 card、bank_line、sba_micro、sba_7a、online、mca 之一。分钟：价目键 prepay，每笔。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "product": {
+     "type": "string",
+     "description": "产品：card、bank_line、sba_micro、sba_7a、online、mca 之一"
+    },
+    "amount": {
+     "type": "number",
+     "description": "金额（美元）"
+    }
+   },
+   "required": [
+    "product",
+    "amount"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "prepay"
+  ],
+  "x-cost": "prepay"
+ },
+ {
+  "name": "set_balance_payments",
+  "description": "设工厂 PO 尾款的支付模式。写入今天草案的 balance_payments（单值，后写覆盖）。mode 取 auto 或 manual。分钟：价目键 balance_mode。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string",
+     "description": "尾款支付模式：auto 或 manual"
+    }
+   },
+   "required": [
+    "mode"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "balance_payments"
+  ],
+  "x-cost": "balance_mode"
+ },
+ {
+  "name": "pay_balance",
+  "description": "支付一张 PO 的尾款。写入今天草案的 pay_balances（列表，追加 po_id）。分钟：价目键 pay_balance，每条。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "po_id": {
+     "type": "integer",
+     "description": "PO 编号"
+    }
+   },
+   "required": [
+    "po_id"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "pay_balances"
+  ],
+  "x-cost": "pay_balance"
+ },
+ {
+  "name": "claim_escrow",
+  "description": "就一张 PO 提托管索赔。写入今天草案的 escrow_claims（列表，追加 po_id）。分钟：价目键 escrow_claim，每条。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "po_id": {
+     "type": "integer",
+     "description": "PO 编号"
+    }
+   },
+   "required": [
+    "po_id"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "escrow_claims"
+  ],
+  "x-cost": "escrow_claim"
+ },
+ {
+  "name": "set_shopify_plan",
+  "description": "设店铺套餐。写入今天草案的 shopify_plan（单值，后写覆盖）。plan 取 basic、basic_annual、grow、advanced、off 之一。分钟：价目键 plan_change。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "plan": {
+     "type": "string",
+     "description": "套餐：basic、basic_annual、grow、advanced、off 之一"
+    }
+   },
+   "required": [
+    "plan"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "shopify_plan"
+  ],
+  "x-cost": "plan_change"
+ },
+ {
+  "name": "set_subscription",
+  "description": "开或关一项订阅。写入今天草案的 subscriptions[name] = on（字典，同一个 name 后写覆盖）。name 取观察里 public.subscription_prices 的键。分钟：价目键 subscription，每项。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "订阅项的名字（public.subscription_prices 的键）"
+    },
+    "on": {
+     "type": "boolean",
+     "description": "true 为开，false 为关"
+    }
+   },
+   "required": [
+    "name",
+    "on"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "controller",
+  "x-writes": [
+   "subscriptions"
+  ],
+  "x-cost": "subscription"
+ },
+ {
+  "name": "set_return_rule",
+  "description": "设退货处理规则。写入今天草案的 return_rule（单值，后写覆盖）。rule 取 approve_all、refuse_all、manual 之一。分钟：价目键 rule_switch。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "rule": {
+     "type": "string",
+     "description": "退货规则：approve_all、refuse_all、manual 之一"
+    }
+   },
+   "required": [
+    "rule"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "cs",
+  "x-writes": [
+   "return_rule"
+  ],
+  "x-cost": "rule_switch"
+ },
+ {
+  "name": "decide_return",
+  "description": "裁决一条退货。写入今天草案的 return_decisions[return_id] = approve（字典，同一个 return_id 后写覆盖）。return_id 是 sales.returns 每行的第一项（rid），也就是 sales.open_returns 里的值。分钟：价目键 return_decision，每条。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "return_id": {
+     "type": "integer",
+     "description": "退货 id（rid）"
+    },
+    "approve": {
+     "type": "boolean",
+     "description": "true 为同意，false 为拒绝"
+    }
+   },
+   "required": [
+    "return_id",
+    "approve"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "cs",
+  "x-writes": [
+   "return_decisions"
+  ],
+  "x-cost": "return_decision"
+ },
+ {
+  "name": "set_ticket_rule",
+  "description": "设工单处理规则。写入今天草案的 ticket_rule（单值，后写覆盖）。rule 取 answer 或 ignore。分钟：价目键 rule_switch。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "rule": {
+     "type": "string",
+     "description": "工单规则：answer 或 ignore"
+    }
+   },
+   "required": [
+    "rule"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "cs",
+  "x-writes": [
+   "ticket_rule"
+  ],
+  "x-cost": "rule_switch"
+ },
+ {
+  "name": "cancel_order",
+  "description": "取消一张订单。写入今天草案的 cancel_orders（列表，追加 order_id）。分钟：价目键 cancel_order，每条。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "integer",
+     "description": "订单号"
+    }
+   },
+   "required": [
+    "order_id"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "cs",
+  "x-writes": [
+   "cancel_orders"
+  ],
+  "x-cost": "cancel_order"
+ },
+ {
+  "name": "set_leniency",
+  "description": "设退货宽松度。写入今天草案的 leniency（单值，后写覆盖）。分钟：价目键 rule_switch。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "number",
+     "description": "宽松度"
+    }
+   },
+   "required": [
+    "x"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "cs",
+  "x-writes": [
+   "leniency"
+  ],
+  "x-cost": "rule_switch"
+ },
+ {
+  "name": "send_inquiry",
+  "description": "向一家供应商询价。写入今天草案的 inquiries（列表，追加一条 Inquiry(supplier_id, qty, kind)）。kind 取 custom 或 spot，省略时为 custom。分钟：价目键 inquiry，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "supplier_id": {
+     "type": "integer",
+     "description": "供应商 id"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "数量（件）"
+    },
+    "kind": {
+     "type": "string",
+     "description": "订单类型：custom 或 spot；省略时为 custom"
+    }
+   },
+   "required": [
+    "supplier_id",
+    "qty"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "inquiries"
+  ],
+  "x-cost": "inquiry"
+ },
+ {
+  "name": "post_rfq",
+  "description": "就一个商品模板发 RFQ。写入今天草案的 rfqs（列表，追加一条 RFQ(tid, qty, kind)）。kind 取 custom 或 spot，省略时为 custom。分钟：价目键 rfq，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "tid": {
+     "type": "string",
+     "description": "商品模板 id"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "数量（件）"
+    },
+    "kind": {
+     "type": "string",
+     "description": "订单类型：custom 或 spot；省略时为 custom"
+    }
+   },
+   "required": [
+    "tid",
+    "qty"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "rfqs"
+  ],
+  "x-cost": "rfq"
+ },
+ {
+  "name": "order_sample",
+  "description": "向一家供应商订一件样品。写入今天草案的 samples（列表，追加一条 SampleOrder(supplier_id, tid, kind)）。kind 取 custom 或 spot，省略时为 custom。分钟：价目键 sample，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "supplier_id": {
+     "type": "integer",
+     "description": "供应商 id"
+    },
+    "tid": {
+     "type": "string",
+     "description": "商品模板 id"
+    },
+    "kind": {
+     "type": "string",
+     "description": "订单类型：custom 或 spot；省略时为 custom"
+    }
+   },
+   "required": [
+    "supplier_id",
+    "tid"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "samples"
+  ],
+  "x-cost": "sample"
+ },
+ {
+  "name": "counter_quote",
+  "description": "对一张报价还价。写入今天草案的 counters（列表，追加一条 Counter(quote_id, price)）。分钟：价目键 counter，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "quote_id": {
+     "type": "integer",
+     "description": "报价编号"
+    },
+    "price": {
+     "type": "number",
+     "description": "还价单价（美元/件）"
+    }
+   },
+   "required": [
+    "quote_id",
+    "price"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "counters"
+  ],
+  "x-cost": "counter"
+ },
+ {
+  "name": "place_po",
+  "description": "按一张报价下工厂订单。写入今天草案的 purchase_orders（列表，追加一条 PurchaseOrder(quote_id, qty, mode, inspect, pay_method)）。mode 取 express、air、lcl、fcl 或 null：null（省略时）表示货做好后等订舱，其余表示货做好后世界按这个方式自动订舱。inspect 为 true 时预约出货前验货，省略时为 false。pay_method 取 wire 或 card，省略时为 wire。分钟：价目键 purchase_order，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "quote_id": {
+     "type": "integer",
+     "description": "报价编号"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "数量（件）"
+    },
+    "mode": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "运输方式：express、air、lcl、fcl 或 null；省略时为 null"
+    },
+    "inspect": {
+     "type": "boolean",
+     "description": "是否预约出货前验货；省略时为 false"
+    },
+    "pay_method": {
+     "type": "string",
+     "description": "付款方式：wire 或 card；省略时为 wire"
+    }
+   },
+   "required": [
+    "quote_id",
+    "qty"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "purchase_orders"
+  ],
+  "x-cost": "purchase_order"
+ },
+ {
+  "name": "amend_po",
+  "description": "改一张 PO 的数量。写入今天草案的 po_amendments[po_id] = qty（字典，同一个 po_id 后写覆盖）。分钟：价目键 po_amend，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "po_id": {
+     "type": "integer",
+     "description": "PO 编号"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "新的数量（件）"
+    }
+   },
+   "required": [
+    "po_id",
+    "qty"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "po_amendments"
+  ],
+  "x-cost": "po_amend"
+ },
+ {
+  "name": "request_test",
+  "description": "为一个商品模板申请儿童产品检测。写入今天草案的 test_requests（列表，追加 tid）。分钟：价目键 test_request，每个。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "tid": {
+     "type": "string",
+     "description": "商品模板 id"
+    }
+   },
+   "required": [
+    "tid"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "test_requests"
+  ],
+  "x-cost": "test_request"
+ },
+ {
+  "name": "place_wholesale_order",
+  "description": "下一张批发单。写入今天草案的 wholesale_orders（列表，追加一条 WholesaleOrder(c, source, lines)）。c 取 toys、apparel、accessories 之一。source 写 wholesale_search 返回里的 source 值（cat 或 brand:<k> 的形式）。lines 每行一个 {\"tid\": \"<tid>\", \"units\": <件数>}，交给世界时转成 {tid: units}，同一个 tid 出现两次时后一行覆盖前一行。分钟：价目键 wholesale_order，加上每行 wholesale_order_line，合计不超过 wholesale_order_max。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "c": {
+     "type": "string",
+     "description": "品类：toys、apparel、accessories 之一"
+    },
+    "source": {
+     "type": "string",
+     "description": "货源：wholesale_search 返回里的 source 值"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "tid": {
+        "type": "string",
+        "description": "商品模板 id"
+       },
+       "units": {
+        "type": "integer",
+        "description": "件数"
+       }
+      },
+      "required": [
+       "tid",
+       "units"
+      ],
+      "additionalProperties": false
+     },
+     "description": "每行一个 {\"tid\": \"<tid>\", \"units\": <件数>}。交给世界时按行序转成 {tid: units}，同一个 tid 出现两次时后一行覆盖前一行"
+    }
+   },
+   "required": [
+    "c",
+    "source",
+    "lines"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "wholesale_orders"
+  ],
+  "x-cost": "wholesale_order"
+ },
+ {
+  "name": "return_wholesale",
+  "description": "退回一张批发单里的部分货。写入今天草案的 wholesale_returns（列表，追加一条 WholesaleReturn(order_id, lines)）。lines 的写法同 place_wholesale_order。分钟：价目键 wholesale_return，每张。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "integer",
+     "description": "批发单编号"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "tid": {
+        "type": "string",
+        "description": "商品模板 id"
+       },
+       "units": {
+        "type": "integer",
+        "description": "件数"
+       }
+      },
+      "required": [
+       "tid",
+       "units"
+      ],
+      "additionalProperties": false
+     },
+     "description": "每行一个 {\"tid\": \"<tid>\", \"units\": <件数>}。交给世界时按行序转成 {tid: units}，同一个 tid 出现两次时后一行覆盖前一行"
+    }
+   },
+   "required": [
+    "order_id",
+    "lines"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "sourcing",
+  "x-writes": [
+   "wholesale_returns"
+  ],
+  "x-cost": "wholesale_return"
+ },
+ {
+  "name": "set_bid",
+  "description": "设一个广告词的出价。写入今天草案的 bids[(term_kind, term_name)] = bid（字典，同一个词后写覆盖）。term_kind 取 head 或 brand。分钟：价目键 set_bid，每个词。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "term_kind": {
+     "type": "string",
+     "description": "词的类型：head 或 brand"
+    },
+    "term_name": {
+     "type": "string",
+     "description": "词名：head 词写小类码（T1–T9、A1–A9、E1–E9（共 27 个））；brand 词写 us（本店）或对手店铺的公开 id；可用的词见 public.terms"
+    },
+    "bid": {
+     "type": "number",
+     "description": "每次点击的出价（美元）"
+    }
+   },
+   "required": [
+    "term_kind",
+    "term_name",
+    "bid"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "growth",
+  "x-writes": [
+   "bids"
+  ],
+  "x-cost": "set_bid"
+ },
+ {
+  "name": "set_budget",
+  "description": "设一个广告词的日预算。写入今天草案的 budgets[(term_kind, term_name)] = budget（字典，同一个词后写覆盖）。term_kind 取 head 或 brand。分钟：价目键 set_bid，每个词。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "term_kind": {
+     "type": "string",
+     "description": "词的类型：head 或 brand"
+    },
+    "term_name": {
+     "type": "string",
+     "description": "词名：head 词写小类码（T1–T9、A1–A9、E1–E9（共 27 个））；brand 词写 us（本店）或对手店铺的公开 id；可用的词见 public.terms"
+    },
+    "budget": {
+     "type": "number",
+     "description": "日预算（美元）"
+    }
+   },
+   "required": [
+    "term_kind",
+    "term_name",
+    "budget"
+   ],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "growth",
+  "x-writes": [
+   "budgets"
+  ],
+  "x-cost": "set_bid"
+ },
+ {
+  "name": "enable_ad_account",
+  "description": "给广告账户加付款方式。写入今天草案的 ad_account = true（单值）。分钟：价目键 ad_account。",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  },
+  "strict": true,
+  "x-group": "action",
+  "x-role": "growth",
+  "x-writes": [
+   "ad_account"
+  ],
+  "x-cost": "ad_account"
+ },
+ {
+  "name": "end_shift",
+  "description": "下班：定下次醒来日，设、改、删闹钟，写交接条。调用成功后，这次模型调用里的工具调用执行完，班次就结束。next_wake 的七种写法：{\"kind\": \"tomorrow\"}；{\"kind\": \"in_days\", \"n\": <n>}（n 为 ≥ 1 的整数）；{\"kind\": \"next_weekday\", \"weekday\": \"<mon|tue|wed|thu|fri|sat|sun>\"}；{\"kind\": \"month_end\"}；{\"kind\": \"date\", \"day\": <日号>}（日号大于今天）；{\"kind\": \"keep\"}（沿用当前计划日，须在今天之后）；{\"kind\": \"none\"}（不排计划日）。换算见系统提示「下班」一节。alarms 的每一项设、替换或删除一个闹钟，省略时不改闹钟；语法见系统提示「闹钟」一节。note 原样放在你下个班次简报的第一行，计入笔记总量，可以为空。参数不合法时整次退回，什么都不生效，班次不结束。分钟：价目键 end_shift，开班时已预留。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "next_wake": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "description": "tomorrow、in_days、next_weekday、month_end、date、keep、none 之一"
+      },
+      "n": {
+       "type": "integer",
+       "description": "kind 为 in_days 时的天数，≥ 1"
+      },
+      "weekday": {
+       "type": "string",
+       "description": "kind 为 next_weekday 时的星期：mon、tue、wed、thu、fri、sat、sun 之一"
+      },
+      "day": {
+       "type": "integer",
+       "description": "kind 为 date 时的日号，大于今天"
+      }
+     },
+     "required": [
+      "kind"
+     ],
+     "additionalProperties": false,
+     "description": "下次醒来日"
+    },
+    "alarms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "闹钟 id，[a-z0-9_]{1,32}，本岗位内唯一；同 id 再设即替换"
+       },
+       "if": {
+        "type": "object",
+        "description": "条件，语法见系统提示「闹钟」一节"
+       },
+       "once": {
+        "type": "boolean",
+        "description": "true：触发一次后删除；省略时为 false"
+       },
+       "cooldown_days": {
+        "type": "integer",
+        "description": "整数 ≥ 0；第 d 天触发后，第 d+1 到 d+cooldown_days 天不触发；省略时为 0"
+       },
+       "note": {
+        "type": "string",
+        "description": "触发时原样放进简报；省略时为空"
+       },
+       "expires_day": {
+        "type": "integer",
+        "description": "到这一天删除；须大于今天；省略时不过期"
+       },
+       "drop": {
+        "type": "boolean",
+        "description": "true：删除 id 这个闹钟，这时只写 id 和 drop"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "additionalProperties": false,
+      "description": "一个闹钟对象（设或替换同 id 的闹钟），或 {\"id\": \"<id>\", \"drop\": true}（删除）"
+     },
+     "description": "要设、替换或删除的闹钟；省略时为空列表"
+    },
+    "note": {
+     "type": "string",
+     "description": "交接条，原样放在下个班次简报的第一行；省略时为空字符串"
+    }
+   },
+   "required": [
+    "next_wake"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "end_shift"
+ },
+ {
+  "name": "send_message",
+  "description": "给一个或多个别的岗位发消息，本班次结束时投递。to 是岗位名列表（ops、merch、controller、gm、cs、sourcing、growth），不能含自己，不能重复。wake 为 true（省略时）叫醒收件人，为 false 只投递。refs 是引用列表，每一项写成 前缀:id 的形状，如 msg:<msg_id>、po:<po_id>、quote:<quote_id>、tid:<tid>；只校验形状，原样投递。分钟：价目键 send_message 乘以收件人数，整条判断。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "to": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "收件岗位名列表，一个或多个"
+    },
+    "text": {
+     "type": "string",
+     "description": "正文"
+    },
+    "wake": {
+     "type": "boolean",
+     "description": "true 叫醒收件人，false 只投递；省略时为 true"
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "引用列表，每一项是 前缀:id；省略时为空列表"
+    }
+   },
+   "required": [
+    "to",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "send_message"
+ },
+ {
+  "name": "read_message",
+  "description": "读你发出或收到的任何一条消息的全文；msg_id 不是你发出或收到的消息时调用被退回。分钟：价目键 read_message，每条。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "msg_id": {
+     "type": "string",
+     "description": "消息 id，形如 m-<日>-<槽位>-<序号>"
+    }
+   },
+   "required": [
+    "msg_id"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "read_message"
+ },
+ {
+  "name": "write_notes",
+  "description": "改你的笔记。笔记只有你看得到，每个班次全文出现在简报里。op 取 replace（用 text 整体替换正文）、append（把 text 作为新的一段追加到末尾）、delete（删掉和 text 完全相同的段落；段落以空行分隔；找不到时调用被退回，笔记不变）。被替换和删掉的内容进你的归档，可以用 memory_search 查。笔记正文加交接条的总量上限 100,000 字，会超出的写入整条退回。写入在本班次结束时落地，本班次里后面的读写基于写过的版本。不计分钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "op": {
+     "type": "string",
+     "description": "replace、append、delete 之一"
+    },
+    "text": {
+     "type": "string",
+     "description": "文本"
+    }
+   },
+   "required": [
+    "op",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": null
+ },
+ {
+  "name": "write_company_memo",
+  "description": "增、改、删公司记忆的一条。七个岗位都能读写任何条目。op 取 add（新建一条，返回 entry_id）、edit（用 text 替换 entry_id 那条的内容，给了 key 时一并替换 key）、delete（删掉 entry_id 那条；text 不使用，可以为空字符串）。edit、delete 的 entry_id 不存在时调用被退回。key 是可选的标签，不要求唯一。全部条目的 text 加 key 总量上限 100,000 字，会超出的写入整条退回。每次写入记下写入岗位和日号。写入在本班次结束时落地。不计分钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "op": {
+     "type": "string",
+     "description": "add、edit、delete 之一"
+    },
+    "text": {
+     "type": "string",
+     "description": "条目正文"
+    },
+    "entry_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "条目 id，形如 c-<日>-<槽位>-<序号>；edit、delete 时必填"
+    },
+    "key": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "标签；可省略"
+    }
+   },
+   "required": [
+    "op",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": null
+ },
+ {
+  "name": "memory_search",
+  "description": "查记忆。scope 取 notes（你的笔记）、archive（你的归档：被替换或删掉的笔记和旧交接条）、company（公司记忆，含改过和删掉的旧版本）、messages（你发出和收到的消息）。给了 since_day 时只查这一天及以后的记录。结果过长时分页，返回末尾写明续页的 read_detail 写法，续页 0 分钟。分钟：价目键 memory_search，每次。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "要找的文字"
+    },
+    "scope": {
+     "type": "string",
+     "description": "notes、archive、company、messages 之一"
+    },
+    "since_day": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "起始日号；省略时不限"
+    }
+   },
+   "required": [
+    "query",
+    "scope"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "memory_search"
+ },
+ {
+  "name": "read_detail",
+  "description": "取一块内容的某一页。block 可以是：你简报里的块名（如 events、series、supply.pos）；整份观察里的取值路径，写法同块名（如 shop.listed[*].lots）；你的调研结果块名 r-<日>-<槽位>-<序号>；你的 memory_search 结果块名 ms-<日>-<槽位>-<序号>。page 从 1 数，省略时为 1。分钟：取你简报里的块、你岗位默认视图里的路径、你的调研结果和 memory_search 结果，0 分钟；你岗位默认视图以外的块，每页价目键 read_detail。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "block": {
+     "type": "string",
+     "description": "块名或取值路径"
+    },
+    "page": {
+     "type": "integer",
+     "description": "页码，从 1 数；省略时为 1"
+    }
+   },
+   "required": [
+    "block"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "read_detail"
+ },
+ {
+  "name": "withdraw_draft",
+  "description": "撤回你今天草案里一个列表字段的第 index 条（从 1 数）。只能撤你自己的字段、今天的草案；后面的条目依次前移，其余条目的先后不变。字典和单值字段用后写覆盖改。分钟：价目键 withdraw_draft，每次。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "field": {
+     "type": "string",
+     "description": "列表字段名，如 purchase_orders"
+    },
+    "index": {
+     "type": "integer",
+     "description": "第几条，从 1 数"
+    }
+   },
+   "required": [
+    "field",
+    "index"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "generic",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "withdraw_draft"
+ },
+ {
+  "name": "trends",
+  "description": "搜索热度。每个词一列 0–100 的相对值，每组比较词里最高的点为 100；最后一个点是今天减 3 天；区间在 269 天以内逐日、5 年以内逐周、更长逐月。terms 是 1–5 个词。region 取 US、NE、MW、S、W，省略时为 US。start、end 是日号；省略 end 或 end 晚于今天减 3 天时，end 取今天减 3 天；省略 start 时由世界取默认区间；返回里写明 start、end 和粒度；给了 start 时 start ≤ min(end, 今天 − 3)。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "terms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "description": "head 或 brand"
+       },
+       "name": {
+        "type": "string",
+        "description": "head 词写小类码；brand 词写 us（本店）或对手店铺的公开 id"
+       }
+      },
+      "required": [
+       "kind",
+       "name"
+      ],
+      "additionalProperties": false,
+      "description": "一个词：{\"kind\": \"head\", \"name\": \"<小类码>\"} 或 {\"kind\": \"brand\", \"name\": \"<us 或店铺公开 id>\"}"
+     },
+     "description": "1–5 个词"
+    },
+    "region": {
+     "type": "string",
+     "description": "US、NE、MW、S、W 之一；省略时为 US"
+    },
+    "start": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "起始日号；省略时由世界取默认区间"
+    },
+    "end": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "结束日号；省略时为今天减 3 天，晚于今天减 3 天时取今天减 3 天"
+    }
+   },
+   "required": [
+    "terms"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "related",
+  "description": "一个词所在品类的其他头部词和品牌词的 Top 与 Rising 两张表，各最多 25 个。Top 是近 365 天的相对热度（最高为 100）；Rising 是近 365 天和再往前 365 天相比的增幅（%）或 Breakout，只列增幅为正的。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "term": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "description": "head 或 brand"
+      },
+      "name": {
+       "type": "string",
+       "description": "head 词写小类码；brand 词写 us（本店）或对手店铺的公开 id"
+      }
+     },
+     "required": [
+      "kind",
+      "name"
+     ],
+     "additionalProperties": false,
+     "description": "一个词：{\"kind\": \"head\", \"name\": \"<小类码>\"} 或 {\"kind\": \"brand\", \"name\": \"<us 或店铺公开 id>\"}"
+    }
+   },
+   "required": [
+    "term"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "keyword_planner",
+  "description": "关键词规划：每个词的月搜索量（估计值）、竞争度、首页出价区间。需要广告账户有付款方式（ad_account），没有时世界回错误，不扣分钟。近 30 天广告花费不到 $500 时搜索量只给区间。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "terms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "description": "head 或 brand"
+       },
+       "name": {
+        "type": "string",
+        "description": "head 词写小类码；brand 词写 us（本店）或对手店铺的公开 id"
+       }
+      },
+      "required": [
+       "kind",
+       "name"
+      ],
+      "additionalProperties": false,
+      "description": "一个词：{\"kind\": \"head\", \"name\": \"<小类码>\"} 或 {\"kind\": \"brand\", \"name\": \"<us 或店铺公开 id>\"}"
+     },
+     "description": "一个或多个词"
+    }
+   },
+   "required": [
+    "terms"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "bid_forecast",
+  "description": "一个词在给定出价和日预算下的点击、花费和单次点击价（估计值），按最近 7 天的统计算；搜索量太低时回 unpredictable。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "term": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "description": "head 或 brand"
+      },
+      "name": {
+       "type": "string",
+       "description": "head 词写小类码；brand 词写 us（本店）或对手店铺的公开 id"
+      }
+     },
+     "required": [
+      "kind",
+      "name"
+     ],
+     "additionalProperties": false,
+     "description": "一个词：{\"kind\": \"head\", \"name\": \"<小类码>\"} 或 {\"kind\": \"brand\", \"name\": \"<us 或店铺公开 id>\"}"
+    },
+    "bid": {
+     "type": "number",
+     "description": "出价（美元）"
+    },
+    "budget": {
+     "type": "number",
+     "description": "日预算（美元）"
+    }
+   },
+   "required": [
+    "term",
+    "bid",
+    "budget"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "rival_shops",
+  "description": "一个品类当前活跃的对手店铺公开 id 列表。c 取 toys、apparel、accessories 之一。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "c": {
+     "type": "string",
+     "description": "品类：toys、apparel、accessories 之一"
+    }
+   },
+   "required": [
+    "c"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "rival_store",
+  "description": "一家店铺的全部在架商品：pid、tid、小类、名字、价格、运费、划线价、在售、评分、评价数、退货宽松度、承诺天数。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "shop_public_id": {
+     "type": "string",
+     "description": "店铺公开 id"
+    }
+   },
+   "required": [
+    "shop_public_id"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "rival_page",
+  "description": "一件对手商品，字段同 rival_store 的一行。pid 写成 <店铺公开 id>/<tid>；商品不在该店时回 null。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "pid": {
+     "type": "string",
+     "description": "对手商品的公开 id：<店铺公开 id>/<tid>"
+    }
+   },
+   "required": [
+    "pid"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "traffic_estimate",
+  "description": "一家店铺最近几个整月的访问量和独立访客（估计值）；某月访问量不到约 5,000 时这个月回 insufficient data。months 是往回取的整月数，省略时为 1，最多取 3 个月；months 为 1 时回一个月的结果，否则回逐月列表。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "shop_public_id": {
+     "type": "string",
+     "description": "店铺公开 id"
+    },
+    "months": {
+     "type": "integer",
+     "description": "往回取的整月数；省略时为 1"
+    }
+   },
+   "required": [
+    "shop_public_id"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "price_history",
+  "description": "一件对手商品从第 −91 天起到今天的逐日价格、运费、划线价、在售、评分、评价数。店铺或商品不存在时返回「世界：没有这个店铺 / 商品」，分钟按世界实际扣的数记。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "pid": {
+     "type": "string",
+     "description": "对手商品的公开 id：<店铺公开 id>/<tid>"
+    }
+   },
+   "required": [
+    "pid"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "supplier_search",
+  "description": "采购平台的挂牌：每个商品模板的名字、重量、体积、HTS、基础关税、渠道、平台排序、起订量，以及挂牌供应商的 id、类型、认证、年限、价格区间、回复标签、担保。sub 是小类码（T1–T9、A1–A9、E1–E9（共 27 个））。给了 query 时只返回名字里含这段文字的挂牌（不分大小写）。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sub": {
+     "type": "string",
+     "description": "小类码"
+    },
+    "query": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "名字里要含的文字；省略时不过滤"
+    }
+   },
+   "required": [
+    "sub"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "wholesale_search",
+  "description": "批发平台：每个商品模板的批发价 W、案装数、有没有货、起订额、货源 source（cat 或 brand:<k>）。sub 是小类码（T1–T9、A1–A9、E1–E9（共 27 个））。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sub": {
+     "type": "string",
+     "description": "小类码"
+    }
+   },
+   "required": [
+    "sub"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "freight_quote",
+  "description": "按今天费率的一票运费和到达窗口。给了 value 时附报关费用，关税 = value × duty_rate。报价有效期：fcl 14 天，lcl 到当月月底，air 和 express 7 天；实际运费按订舱当天的费率。这种运输方式不接这票货时回 status=refused。mode 取 express、air、lcl、fcl 之一；bond 取 single 或 continuous，省略时为 single。分钟：收费调研，价目键 tool_call。每次 10–30 分钟，由世界按当天全公司调研调用的序号定，同一个数同时扣工作钟和你的调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string",
+     "description": "运输方式：express、air、lcl、fcl 之一"
+    },
+    "kg": {
+     "type": "number",
+     "description": "重量（千克）"
+    },
+    "cbm": {
+     "type": "number",
+     "description": "体积（立方米）"
+    },
+    "ready_day": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "货好的日号；省略时为今天"
+    },
+    "hts": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "HTS 编码，原样写进返回；省略时为 null"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "货值（美元）；给了时附报关费用"
+    },
+    "duty_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "关税率；省略时按 0"
+    },
+    "bond": {
+     "type": "string",
+     "description": "保函类型：single 或 continuous；省略时为 single"
+    }
+   },
+   "required": [
+    "mode",
+    "kg",
+    "cbm"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_call"
+ },
+ {
+  "name": "index_history",
+  "description": "已公开的指数序列，免费工具。name 取 fax、lcl、fbx、cpi、r_f、prime、L_door、dim_divisor、postage_list 之一。返回第 d0 天到第 d1 − 1 天的逐日值；d1 大于今天 + 1 时截到今天。分钟：价目键 tool_free，每次；不碰调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "指数名"
+    },
+    "d0": {
+     "type": "integer",
+     "description": "起始日号"
+    },
+    "d1": {
+     "type": "integer",
+     "description": "结束日号（不含）"
+    }
+   },
+   "required": [
+    "name",
+    "d0",
+    "d1"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_free"
+ },
+ {
+  "name": "postage_quote",
+  "description": "今天生效的 USPS Ground Advantage 邮费，免费工具。region 取 US（各地区按权重的平均）、NE、MW、S、W 之一。分钟：价目键 tool_free，每次；不碰调研钟。",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "weight_lb": {
+     "type": "number",
+     "description": "重量（磅）"
+    },
+    "vol_in3": {
+     "type": "number",
+     "description": "体积（立方英寸）"
+    },
+    "region": {
+     "type": "string",
+     "description": "US、NE、MW、S、W 之一"
+    }
+   },
+   "required": [
+    "weight_lb",
+    "vol_in3",
+    "region"
+   ],
+   "additionalProperties": false
+  },
+  "x-group": "research",
+  "x-role": null,
+  "x-writes": [],
+  "x-cost": "tool_free"
+ }
+]
